@@ -1,0 +1,442 @@
+/*
+  CORREÇÃO DEFINITIVA E BOAS PRÁTICAS
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ---- VARIÁVEIS CSS (THEMING) ---- */
+:root {
+  --cor-fundo: #f4f7f6;
+  --cor-surface: #ffffff;
+  --cor-texto: #333;
+  --cor-borda-suave: #e0e0e0;
+  --cor-primaria: #e84393;
+  --cor-botao-tarefa: #0984e3;
+  --cor-botao-venda: #00b894;
+  --sombra-padrao: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --raio-borda: 8px;
+  --espacamento-padrao: 20px;
+}
+
+body.dark-mode {
+  --cor-fundo: #121212;
+  --cor-surface: #1e1e1e;
+  --cor-texto: #e0e0e0;
+  --cor-borda-suave: #333;
+  --sombra-padrao: 0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- ESTILOS GERAIS ---- */
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  margin: 0;
+  padding: var(--espacamento-padrao);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 30px;
+}
+header h1 {
+  margin: 0;
+}
+
+h2 {
+  color: var(--cor-primaria);
+  margin-top: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---- CABEÇALHO E CONTROLES DE VISUALIZAÇÃO ---- */
+.theme-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--cor-surface);
+  border: 1px solid var(--cor-borda-suave);
+  color: var(--cor-texto);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.todo-header,
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: var(--espacamento-padrao);
+}
+
+.view-controls button {
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda-suave);
+  background-color: transparent;
+  color: var(--cor-texto);
+  cursor: pointer;
+  border-radius: var(--raio-borda);
+}
+
+.view-controls button.active {
+  background-color: var(--cor-primaria);
+  color: white;
+  border-color: var(--cor-primaria);
+}
+
+/* ---- SEÇÕES PRINCIPAIS ---- */
+.todo-section,
+.dashboard-section {
+  background-color: var(--cor-surface);
+  padding: var(--espacamento-padrao);
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-padrao);
+}
+
+.dashboard-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.dashboard-header {
+  grid-column: 1 / -1;
+}
+
+/* ---- FORMULÁRIOS ---- */
+.card-form {
+  display: flex;
+  margin-bottom: 20px;
+}
+.card-form input {
+  flex-grow: 1;
+  padding: 10px;
+  border: 1px solid var(--cor-borda-suave);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  border-radius: 4px;
+}
+.card-form button {
+  background-color: var(--cor-botao-tarefa);
+  padding: 10px 15px;
+  border: none;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+/* ---- VISÃO GRADE (CARDS) ---- */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--espacamento-padrao);
+}
+.note-card {
+  background-color: var(--cor-surface);
+  padding: 15px;
+  border-radius: var(--raio-borda);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--cor-borda-suave);
+}
+.card-header h3 {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.card-header button.add-task-btn {
+  background: none;
+  border: none;
+  color: var(--cor-texto);
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 8px;
+  border-radius: 50%;
+  line-height: 1;
+}
+.card-header button.add-task-btn:hover {
+  background-color: rgba(128, 128, 128, 0.2);
+}
+
+/* ---- LISTA DE TAREFAS DENTRO DOS CARDS ---- */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+}
+.task-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 0;
+}
+.task-list li:last-child {
+  border-bottom: none;
+}
+.task-main {
+  display: flex;
+  align-items: center;
+}
+.task-list li.completed label {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.task-list label {
+  margin-left: 8px;
+  cursor: pointer;
+}
+.new-task-area {
+  display: flex;
+  margin-top: 10px;
+}
+.new-task-area input {
+  width: 100%;
+  border: 1px solid var(--cor-borda-suave);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  padding: 8px;
+  border-radius: 4px;
+}
+
+/* ---- DETALHES DA TAREFA (TAGS, DATA) ---- */
+.task-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;
+  padding-left: 26px;
+}
+.due-date {
+  font-size: 0.75rem;
+  color: var(--cor-primaria);
+  background-color: rgba(232, 67, 147, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.tags-container {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.tag {
+  font-size: 0.7rem;
+  background-color: var(--cor-botao-tarefa);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* ---- VISÃO KANBAN ---- */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--espacamento-padrao);
+}
+.kanban-column {
+  background-color: var(--cor-fundo);
+  padding: 10px;
+  border-radius: var(--raio-borda);
+}
+.kanban-column h2 {
+  font-size: 1rem;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--cor-borda-suave);
+}
+.kanban-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 200px;
+}
+.kanban-task {
+  background-color: var(--cor-surface);
+  padding: 15px;
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-padrao);
+  font-size: 0.9rem;
+  border-left: 4px solid var(--cor-botao-tarefa);
+}
+.kanban-task p {
+  margin: 0;
+}
+.kanban-task .task-details {
+  padding-left: 0;
+}
+
+/* ---- DASHBOARD ---- */
+.sales-form {
+  display: flex;
+  align-items: center;
+}
+.sales-form input {
+  padding: 10px;
+  margin-right: 10px;
+  border: 1px solid var(--cor-borda-suave);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  border-radius: 4px;
+  width: 200px;
+}
+.sales-form button {
+  background-color: var(--cor-botao-venda);
+  padding: 10px 15px;
+  border: none;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.metrics {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 0;
+}
+.metric-card {
+  background-color: var(--cor-fundo);
+  padding: 20px;
+  border-radius: var(--raio-borda);
+  text-align: center;
+  flex-grow: 1;
+}
+.metric-card p {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: var(--cor-texto);
+  margin: 5px 0 0 0;
+}
+.chart-container {
+  grid-column: 1 / -1;
+  padding: 15px;
+  border: 1px solid var(--cor-borda-suave);
+  border-radius: var(--raio-borda);
+  position: relative;
+  height: 400px;
+  width: 100%;
+}
+
+/* ---- MENU LATERAL ---- */
+.menu-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 15px;
+  cursor: pointer;
+  z-index: 1100;
+}
+.menu-icon span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--cor-texto);
+  margin: 5px 0;
+}
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 250px;
+  background-color: var(--cor-surface);
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+  padding: var(--espacamento-padrao);
+}
+.side-menu.show {
+  transform: translateX(0);
+}
+.side-menu h2 {
+  color: var(--cor-primaria);
+  margin-top: 50px;
+}
+.side-menu ul {
+  list-style: none;
+  padding: 0;
+}
+.side-menu li {
+  margin: 15px 0;
+}
+.side-menu a {
+  text-decoration: none;
+  color: var(--cor-texto);
+  font-size: 1.1em;
+}
+.side-menu a:hover {
+  color: var(--cor-primaria);
+}
+
+/* ---- RESPONSIVIDADE ---- */
+@media (max-width: 800px) {
+  body {
+    padding: 10px;
+  }
+  .dashboard-section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    min-width: 0;
+  }
+  .card-form {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-form button {
+    margin-left: 0;
+  }
+  .sales-form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .sales-form input,
+  .sales-form button {
+    width: 100%;
+    margin-right: 0;
+  }
+  .metrics {
+    flex-direction: column;
+  }
+}

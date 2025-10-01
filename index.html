@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Avançado Interativo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="side-menu" class="side-menu">
+        <a href="#"><h2>Categorias</h2></a>
+        <ul>
+            <li><a href="#" id="tasksLink">📝 Minhas Tarefas</a></li>
+            <li><a href="#" id="dashboardLink">📊 Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div id="menu-icon" class="menu-icon">
+            <span></span><span></span><span></span>
+        </div>
+        <h1>Painel de Controle</h1>
+        <button id="themeToggleBtn" class="theme-toggle" aria-label="Alternar tema">🌙</button>
+    </header>
+
+    <main class="container">
+        <section id="todo-section" class="todo-section">
+            <div class="todo-header">
+                <h2>Minhas Tarefas</h2>
+                <div id="view-controls" class="view-controls">
+                    <button id="viewGridBtn" class="active">Grade</button>
+                    <button id="viewKanbanBtn">Kanban</button>
+                </div>
+            </div>
+            
+            <div class="card-form">
+                <input type="text" id="cardTitleInput" placeholder="Título do novo cartão...">
+                <button id="addCardBtn">Criar Novo Cartão</button>
+            </div>
+            <div id="card-container" class="card-container"></div>
+        </section>
+
+        <section id="dashboard-section" class="dashboard-section hidden">
+            <div class="dashboard-header">
+                <h2>Meu Desempenho</h2>
+                <div id="dashboard-filters" class="view-controls">
+                    <button data-period="7">7 Dias</button>
+                    <button data-period="30">30 Dias</button>
+                    <button data-period="all" class="active">Sempre</button>
+                </div>
+            </div>
+            
+            <div class="sales-form">
+                <h3>Registrar Vendas do Dia</h3>
+                <input type="number" id="dailySalesInput" placeholder="Número de vendas de hoje">
+                <button id="addSaleBtn">Registrar Vendas</button>
+            </div>
+
+            <div class="metrics">
+                <div class="metric-card"><h4>Vendas Totais (Período)</h4><p id="totalSales">0</p></div>
+                <div class="metric-card"><h4>Média Diária (Período)</h4><p id="averageTicket">0.0</p></div>
+            </div>
+
+            <div class="chart-container"><h3>Status das Tarefas</h3><canvas id="tasksChart"></canvas></div>
+            <div class="chart-container"><h3>Desempenho de Vendas</h3><canvas id="salesChart"></canvas></div>
+            <div class="chart-container"><h3>Análise Financeira (Híbrido)</h3><canvas id="financialChart"></canvas></div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.0"></script>
+    
+    <script src="/scripts/app.js" type="module"></script>
+</body>
+</html>
