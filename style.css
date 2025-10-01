@@ -440,3 +440,41 @@ h2 {
     flex-direction: column;
   }
 }
+@media (max-width: 500px) {
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* ---- ANIMAÇÕES ---- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+/* ---- ESTILOS ADICIONAIS ---- */
+button:focus,
+button:hover {
+  outline: none;
+}
+input:focus {
+  outline: 2px solid var(--cor-primaria);
+}
+/* ---- FIM DO ARQUIVO CSS ---- */
+/* ---- ADICIONADO: ESTILOS PARA O GRÁFICO FINANCEIRO ---- */
+.chartjs-render-monitor {
+  background-color: var(--cor-fundo);
+  border-radius: var(--raio-borda);
+}
+.chartjs-render-monitor:hover {
+  box-shadow: var(--sombra-padrao);
+}
+/* ---- FIM DO ARQUIVO CSS ---- */
+/* ---- FIM DO ARQUIVO CSS ---- */
+/* ---- FIM DO ARQUIVO CSS ---- */
+/* ---- FIM DO ARQUIVO CSS ---- */
